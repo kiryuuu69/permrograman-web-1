@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Player dengan Kontrol</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 900px;
+            width: 100%;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        
+        .video-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+            background: #000;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        video {
+            display: block;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .control-group label {
+            font-weight: bold;
+            color: #555;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            flex: 1;
+            min-width: 100px;
+        }
+        
+        .play-btn {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .play-btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+        }
+        
+        .pause-btn {
+            background: #f44336;
+            color: white;
+        }
+        
+        .pause-btn:hover {
+            background: #da190b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(244, 67, 54, 0.4);
+        }
+        
+        .size-btn {
+            background: #2196F3;
+            color: white;
+        }
+        
+        .size-btn:hover {
+            background: #0b7dda;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
+        }
+        
+        .size-btn.active {
+            background: #0d47a1;
+            box-shadow: 0 4px 12px rgba(13, 71, 161, 0.6);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .video-small {
+            width: 320px;
+            height: 240px;
+        }
+        
+        .video-medium {
+            width: 640px;
+            height: 480px;
+        }
+        
+        .video-large {
+            width: 854px;
+            height: 480px;
+        }
+        
+        @media (max-width: 900px) {
+            .video-large {
+                width: 100%;
+                height: auto;
+            }
+        }
+        
+        @media (max-width: 680px) {
+            .video-medium {
+                width: 100%;
+                height: auto;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .video-small {
+                width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Video Player</h1>
+        
+        <div class="video-wrapper">
+            <video id="myVideo" class="video-medium" controls>
+                <source src="Video.mp4" type="video/mp4">
+                Browser Anda tidak mendukung tag video.
+            </video>
+        </div>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label>Kontrol Pemutaran:</label>
+                <div class="button-group">
+                    <button class="play-btn" onclick="playVideo()">▶️ Play</button>
+                    <button class="pause-btn" onclick="pauseVideo()">⏸️ Pause</button>
+                </div>
+            </div>
+            
+            <div class="control-group">
+                <label>Ukuran Layar:</label>
+                <div class="button-group">
+                    <button class="size-btn" onclick="setSize('small')">📱 Kecil</button>
+                    <button class="size-btn active" onclick="setSize('medium')">💻 Sedang</button>
+                    <button class="size-btn" onclick="setSize('large')">🖥️ Besar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const video = document.getElementById('myVideo');
+        
+        function playVideo() {
+            video.play();
+        }
+        
+        function pauseVideo() {
+            video.pause();
+        }
+        
+        function setSize(size) {
+            // Hapus semua class ukuran
+            video.classList.remove('video-small', 'video-medium', 'video-large');
+            
+            // Hapus class active dari semua tombol
+            document.querySelectorAll('.size-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Tambahkan class ukuran baru
+            if (size === 'small') {
+                video.classList.add('video-small');
+                event.target.classList.add('active');
+            } else if (size === 'medium') {
+                video.classList.add('video-medium');
+                event.target.classList.add('active');
+            } else if (size === 'large') {
+                video.classList.add('video-large');
+                event.target.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
